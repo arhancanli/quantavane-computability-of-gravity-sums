@@ -14,7 +14,7 @@ The paper treats a regulated form of the sum: dynamical triangulations with the 
 - General bounded observables, variances, and the mean total curvature at one single coupling are not treated.
 
 ## Results
-A manifold M is recognisable if an algorithm decides, for every triangulated closed manifold of the same dimension, whether it is M. All couplings are computable numbers, for instance rational.
+All manifolds are connected. A manifold M is recognisable if an algorithm decides, for every triangulated closed manifold of the same dimension, whether it is M. All couplings are computable numbers, for instance rational.
 
 | Sum | Partition function and mean volume |
 |---|---|
@@ -28,13 +28,13 @@ A manifold M is recognisable if an algorithm decides, for every triangulated clo
 | all triangulations of all closed 4-manifolds | computable |
 | causal triangulations with a fixed spatial manifold (S³, or orientable) | computable |
 
-- The first line holds at each single value of the couplings, for every observable that grows with the volume, and for the probability that the volume is at most n. The numbers have exactly the Turing degree of the recognition problem.
-- If M is not recognisable, the coupling λ₄ that is tuned to a prescribed computable mean volume is not a computable number.
+- The lines for one manifold hold at each single computable value of the couplings, for every observable that grows with the volume, and for the probability that the volume is at most n, if this probability is not zero. In dimension four the numbers have exactly the Turing degree of the recognition problem.
+- If M is not recognisable and the other couplings are computable, the coupling λ₄ that is tuned to a prescribed computable mean volume is not a computable number.
 - If M is not recognisable, no program computes the mean total scalar curvature as a function of Newton's constant on any interval.
-- The results for four dimensions also hold if one integrates over edge lengths between two cutoffs, for observables that are functions of the triangulation alone.
+- The four-dimensional lines of the table, except the one on causal triangulations, also hold if one integrates over the edge lengths between two cutoffs, for observables that are functions of the triangulation alone (for instance N₄, which is then the number of simplices and not the volume). The statements on the tuned coupling and on the curvature are not proved for this case.
 
 ## The idea
-A program can list the triangulations of M, but it never knows whether a given triangulation T that has not appeared will still come. If the sum Z of the positive weights were known to any accuracy, one could list until the missing weight is smaller than the weight of T. If T has not appeared by then, it never will. So the digits of Z would decide what no program can decide.
+A program can list the triangulations of M, but it never knows whether a given triangulation T that has not appeared will still come. If the sum Z of the positive weights were known to any accuracy, one could list until the missing weight is smaller than the weight of T. If T has not appeared by then, it never will. If M is not recognisable, the digits of Z would decide what no program can decide.
 
 For the mean volume r the sum Z is not known. But the weighted sum of N₄ - r is exactly 0, and its terms are positive with finitely many exceptions. So the same argument works.
 

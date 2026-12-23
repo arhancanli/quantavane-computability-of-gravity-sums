@@ -6,6 +6,4 @@ __pycache__/
 .lake/
 lake-manifest.json
 *.olean
-.claude-flow/
-.swarm/
-ruvector.db
+*.synctex.gz
