@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{prop}[theorem]{Proposition}\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}\newcommand{\la}{\lambda}\newcommand{\K}{\mathcal K}\newcommand{\T}{\mathcal T}\newcommand{\U}{\mathcal U}\newcommand{\Tri}{\mathcal S}
+\newcommand{\leT}{\le_{\mathrm T}}\newcommand{\eqT}{\equiv_{\mathrm T}}\newcommand{\halt}{\mathbf 0'}\newcommand{\Hom}{\mathrm{Hom}}\newcommand{\Rep}{\mathcal R}
+\newcommand{\mean}[1]{\langle #1\rangle}\newcommand{\SxS}{S^2\times S^2}
+\emergencystretch=1.5em
+\title{The mean volume in simplicial quantum gravity\\on an unrecognisable four-manifold\\is not a computable number}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 23 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Geroch and Hartle (1986) asked whether expectation values in a sum over four-dimensional spacetimes are computable numbers, and warned that a non-computable recipe does not make a number non-computable. We study a regulated version, dynamical triangulations with a volume-fixing term $\eps N_4^2$, $\eps>0$. For a fixed closed PL four-manifold $M$ and computable couplings, the partition function and the mean number $\mean{N_4}$ of four-simplices are computable if and only if $M$ is algorithmically recognisable; indeed they have the same Turing degree as the recognition problem. So they are not computable for $M=\#9(\SxS)$, by a recent theorem of Kegel, Li and Ren, and in dimension at least five for every closed $M$. For the four-sphere the question is equivalent to the open recognition problem. If each four-manifold is counted once, or if one sums over all simply connected four-manifolds, the partition function and $\mean{N_4}$ have the degree of the halting problem. If all triangulations of all closed four-manifolds are counted, both are computable. For an unrecognisable $M$, the coupling that is tuned to a prescribed computable mean volume is not a computable number either.
+
+For the partition function at fixed topology the non-computability is in substance due to Nabutovsky (2006), who left averages open. For means over the halting set of a universal machine the mechanism is due to Tadaki (2008). Nothing is said here about a continuum limit, about the limit that Geroch and Hartle describe, or about any fixed finite accuracy. The paper has not been peer reviewed.
+\end{abstract}
+
+\section{The question and the result}\label{intro}
+\subsection*{The question}
+A real number is \emph{computable} if there is one program that, for every given error $e>0$, prints a rational number within $e$ of it. In 1986 Geroch and Hartle \cite[Section~III]{GH} argued that the measurable numbers of the familiar theories of physics are of this kind. Then they considered a sum over spacetimes in which the topology varies too,
+\[\mean A=\frac{\sum_GA[G]\,e^{-I[G]}}{\sum_Ge^{-I[G]}},\]
+and asked: ``Is $\mean A$ computable?'' One recipe for the sum runs over simplicial four-manifolds, each manifold once. It meets the theorem of Markov: no algorithm decides whether two given four-manifolds are the same. Geroch and Hartle stress that this does not answer the question. A bad recipe may describe a good number, and a limit of numbers that are not computable may be computable. Hartle \cite{Ha} and Carlip \cite{Ca} repeat the warning, and Hartle expects that a proof of non-computability is difficult. Van Meter \cite{vM} says of the sum over topologies that the direct summation is not computable, but that it is unknown whether the value can be found by indirect means.
+
+Here we take a regulated form of the sum, in which every term is explicit, and ask the same question about its partition function and its mean values. For most ways of fixing or summing over the topology it then has an answer.
+
+\subsection*{The sum}
+Dynamical triangulations \cite{AM,ReviewCDT} build a spacetime from equal simplices. Write $N_k(T)$ for the number of $k$-simplices of a triangulation $T$. In four dimensions the weight is
+\begin{equation}\label{w4}w(T)=\exp\bigl(-\la_4N_4(T)+\la_0N_0(T)-\eps N_4(T)^2\bigr),\qquad \eps>0 .\end{equation}
+$N_4$ is the volume in units of the volume of one simplex. The number $\la_4$ is the bare cosmological constant and $\la_0$ corresponds to the inverse of the bare Newton constant, up to linear changes. The last term is the usual volume-fixing term of the simulations: $\eps(N_4-\bar V)^2$ differs from $\eps N_4^2$ only by a shift of $\la_4$ and a constant. It makes all sums finite. For a closed manifold $M$ let $\Tri(M)$ be the set of its triangulations, and
+\[Z_M=\sum_{T\in\Tri(M)}w(T),\qquad \mean O_M=\frac1{Z_M}\sum_{T\in\Tri(M)}O(T)\,w(T).\]
+We call $M$ \emph{recognisable} if an algorithm decides, for every triangulated closed manifold of the same dimension, whether it is $M$. ``Is'' always means: PL homeomorphic, which in dimension four is the same as diffeomorphic.
+
+\subsection*{The results in short}
+All couplings are computable numbers, for instance rational, and $\eps>0$.
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}\hline
+Sum & Partition function and mean volume\\\hline
+one manifold $M$, dimension 4 & computable if and only if $M$ is recognisable\\
+\quad $M=\#n(\SxS)$ with $n\ge9$ & not computable\\
+\quad $M=S^4$ & computable if and only if $S^4$ is recognisable (open)\\
+one manifold $M$, dimension 2, or 3 and orientable & computable for every $M$\\
+one manifold $M$, dimension $\ge5$ & not computable, whatever $M$ is, also for spheres\\
+all closed 4-manifolds, each manifold once & not computable; degree of the halting problem\\
+all triangulations of all simply connected closed 4-manifolds & not computable; degree of the halting problem\\
+all triangulations of all closed 4-manifolds & computable\\
+causal triangulations with a fixed spatial manifold ($S^3$, or orientable) & computable\\\hline
+\end{tabular}\end{center}
+The first line holds at each single value of the couplings. It holds for every observable that grows with the volume, and for the probability that the volume is at most $n$. Further results: the coupling $\la_4$ that is tuned to a prescribed mean volume (Corollary~\ref{tuned}), the mean total scalar curvature as a function of Newton's constant (Theorem~\ref{curv}), and integrals over edge lengths with cutoffs (Theorem~\ref{regge}).
+
+Geroch and Hartle name two rules under which the problem might disappear: that duplications of four-manifolds are kept, or that one does not sum over different four-manifolds. For the regulated sum, the first way out works (Theorem~\ref{all}). The second, which we read as ``one fixed manifold'', does not work for an unrecognisable $M$ (Theorem~\ref{one}).
+
+\subsection*{Why it is true}
+A program can list the triangulations of $M$. It starts from one of them and applies local moves; every other triangulation appears sooner or later. But at no time does one know that a given $T$, which has not appeared yet, will never appear.
+
+Now suppose that the number $Z_M$ is known to any accuracy. All weights are positive. List triangulations until the missing weight, $Z_M$ minus the sum so far, is smaller than $w(T)$. If $T$ has not appeared by then, it will never appear. So one can decide whether $T$ is a triangulation of $M$. The digits of $Z_M$ know how the list ends.
+
+For a mean value $r=\mean{N_4}$ the partition function is not known. But the weighted sum of $N_4-r$ over all triangulations of $M$ is exactly zero. Its terms are positive, except for the finitely many triangulations with $N_4\le r$. So a total is known again, namely $0$, and the same argument works. In particular it does not matter that a ratio of two numbers that are not computable may be computable.
+
+Three things do the work: positive weights, a list that can be produced but not checked for completeness, and exactness, which means arbitrary accuracy at one coupling. No limit of large volume is used.
+
+\subsection*{What was known}
+Nabutovsky and Ben-Av \cite{NB} proved that the number of triangulations of an unrecognisable $M$ with at most $N$ simplices is not a computable function of $N$. For the partition function they treat only the case in which the volume coupling is infinite.
+
+Nabutovsky \cite{Na} proved much more. Let $f>0$ be a computable function of triangulations with rational values, let $s=\sum_{T\in\Tri(M)}f(T)$ be finite, and let $M$ have dimension at least five or be a connected sum with $\#46(\SxS)$. Then there is an explicit $\delta>0$ such that no statement ``$|s-t|<\delta$'' with rational $t$ is provable in ZFC, nor in any consistent recursive extension of ZFC (his Theorem 1.5.1, where $\delta$ depends on the axioms). This contains the hard direction of our Theorem~\ref{one}(a) for these $M$. If a program computed $s$, one could add the true statement that it does so as an axiom, and the enlarged theory would prove arbitrarily good approximations. (It is consistent if the theorems of ZFC about programs are true.) He does not state the conclusion for general $f$, but the content is his. For $f=2^{-2^{N_4}}$ he shows directly that good approximations of $s$ would solve the halting problem. He also notes that the sum over all closed four-manifolds is harmless if the weights do not depend on the topology, or depend on it only through homology; that manifolds can be recognised among four-dimensional complexes; and he considers sums over simply connected manifolds. He raises the problem of ratios, he expects a similar limit of provable accuracy for many physical observables, and he names the computability of averages as a topic for future research.
+
+Tadaki \cite{Ta} studied the halting programs of a universal prefix-free machine, with the length of the program as energy. His Theorem 4.6 shows that the mean energy at a computable temperature in $(0,1)$ is not computable, and even random in a precise sense. He uses that the partial means increase after finitely many steps, by a controlled amount for each new program. This is the mechanism of Theorem~\ref{one}(b) and Corollary~\ref{below} in one example.
+
+The topology comes from Markov \cite{Ma}, Novikov (see \cite{VKF,CL}), Boone, Haken and Po\'enaru \cite{BHP}, Tancer \cite{Tan}, Gordon \cite{Go}, and Kegel, Li and Ren \cite{KLR}. Two recent papers are near in spirit but contain no sums over triangulations: on trisection invariants that are not computable \cite{DKLR}, and on the complexity of recognition after two stabilisations \cite{Bu}.
+
+\subsection*{What is new, as far as we know}
+Each proof below is short. We have not found the following in print.
+\begin{itemize}\itemsep0pt
+\item Mean values: $\mean{N_4}$ and the mean of every observable that grows with the volume, at each single computable coupling, and tail probabilities.
+\item The ``if and only if'': the numbers have exactly the degree of the recognition problem. For $S^4$ this makes the question equivalent to a known open problem.
+\item The sum in which each manifold is counted once. No topology has to be chosen.
+\item The coupling tuned to a prescribed mean volume; the total scalar curvature as a function of Newton's constant; integrals over edge lengths with cutoffs.
+\item Cases in which everything is computable, as a contrast, and a bound on the information in the digits.
+\end{itemize}
+Our search was not complete. If you know an earlier result of this kind, please tell us and it will be credited.
+
+\subsection*{What is not claimed}\label{notclaimed}
+\begin{itemize}\itemsep0pt
+\item This is not a statement about nature or about quantum gravity as such. It is about certain sums over triangulations with a regulator.
+\item The limit in the recipe of Geroch and Hartle is not treated, nor are observables that depend on the edge lengths. See Section~\ref{fixedn}.
+\item There is no continuum limit and no removal of the regulator, apart from Remark~\ref{noeps}.
+\item Nothing is said about a fixed accuracy. Every approximation is a rational number, and with $\eps>0$ finitely many triangulations fix $Z_M$ to within any given error. What does not exist is one program for all errors.
+\item For $S^4$ we prove an equivalence only. Whether $S^4$ is recognisable is a major open question.
+\item The mean total scalar curvature is treated as a function of the coupling, not at one value. Variances, susceptibilities and general bounded observables are not treated.
+\item The couplings must be computable. For other couplings see Corollary~\ref{tuned}.
+\end{itemize}
+
+\section{Definitions and quoted theorems}\label{defs}
+\paragraph{Computability.} A sequence $(x_i)$ of reals is computable if one program prints, for all $i$ and $n$, a rational number within $2^{-n}$ of $x_i$. Sums, products, exponentials, and quotients by nonzero numbers preserve computability. If $x<y$ are computable, a program confirms this after finitely many steps; it computes both with growing accuracy. A set is \emph{listable} (computably enumerable) if a program prints exactly its members, and \emph{decidable} if a program answers ``yes'' or ``no'' for each candidate. A set is decidable if and only if it and its complement are listable. For sets or reals $A$, $B$ we write $A\leT B$ if $A$ can be computed by a program that may ask for the members, or the digits, of $B$; and $A\eqT B$, \emph{the same Turing degree}, if also $B\leT A$. The halting problem is denoted $\halt$. Every listable set $A$ satisfies $A\leT\halt$. For these notions see \cite{PR,So}.
+
+\paragraph{Complexes.} $\K_d$ is the set of all finite simplicial complexes that are pure of dimension $d\ge2$, up to isomorphism, with at least one $d$-simplex. (Pure: every simplex lies in a $d$-simplex.) Each member has a canonical code, for instance the smallest presentation on the vertices $1,\dots,N_0$, so $\K_d$ can be identified with $\mathbb N$, and a list can be produced without repetitions. For each $n$ only finitely many members have $N_d=n$. A \emph{triangulation} of a closed connected PL $d$-manifold $M$ is a $T\in\K_d$ whose space is PL homeomorphic to $M$; all links in $T$ are then PL spheres. $\Tri(M)$ is the set of triangulations of $M$, and $\T_d$ is the set of all triangulations of all closed connected PL $d$-manifolds.
+
+\paragraph{Weights.} In dimension $d$ we take $w(T)=\exp(-\la_dN_d+\la_0N_0-\eps N_d^2)$ with computable $\la_d,\la_0$ and computable $\eps>0$. The proofs use only three properties:
+
+(W1) $w(T)>0$;\quad (W2) $w$ is computable, by one program for all $T$;
+
+(W3) for each $k$ there are computable numbers $\tau_k(m)$ with $\sum_{N_d(T)>m}(1+N_d(T))^kw(T)\le\tau_k(m)$, and $\tau_k(m)\to0$ as $m\to\infty$.
+
+\noindent So symmetry factors $1/|\mathrm{Aut}\,T|$ change nothing, and other actions are allowed.
+
+\paragraph{Observables.} $O$ is a computable real function on $\K_d$ with $|O|\le C(1+N_d)^k$ for some $C$, $k$. It is \emph{growing} if $O(T)\to\infty$ as $N_d(T)\to\infty$. Examples are $N_d$ and its powers; $N_0$, because $N_d\le\binom{N_0}{d+1}$; every $N_k$, because $N_0\le(k+1)N_k$ in a pure complex; and the action $\la_dN_d-\la_0N_0+\eps N_d^2$, because $N_0\le(d+1)N_d$. Let $S\subset\K_d$ and let $r=\mean O_S$ be the mean over $S$. We call $O$ \emph{one-sided} for $S$ if $O-r$ has one strict sign on $\K_d$ outside a finite set. Every growing observable is one-sided.
+
+\paragraph{Quoted theorems.}
+\begin{itemize}\itemsep1pt
+\item[(P)] Pachner \cite{Pa}: two triangulations of closed PL manifolds are PL homeomorphic if and only if finitely many bistellar moves join them. (These are the usual local moves; in dimension four the moves $1\leftrightarrow5$, $2\leftrightarrow4$, $3\leftrightarrow3$.)
+\item[(R)] Rubinstein \cite{Ru}, Thompson \cite{Th}: an algorithm decides whether a triangulated closed 3-manifold is $S^3$. Kuperberg \cite{Ku}: an algorithm decides whether two triangulated closed oriented 3-manifolds are homeomorphic.
+\item[(U4)] Kegel, Li, Ren \cite[Corollary 1.5]{KLR}, improving Tancer \cite{Tan} and Gordon \cite{Go}: $\#n(\SxS)$ is not recognisable for $n\ge9$. If ``is'' means homeomorphic, this holds for $n\ge7$. (This is a recent preprint. Gordon has the first statement for $n\ge12$. All theorems below are stated for every unrecognisable $M$, and $n=9$ is only an example.)
+\item[(M)] Markov's construction: for a suitable $k$ there is a computable map from programs $p$ to triangulated closed 4-manifolds $T_p$ such that $|T_p|$ is $\#k(\SxS)$ if $p$ halts, and $T_p$ has a nontrivial fundamental group if $p$ does not halt. See \cite{BHP}, \cite[Section 1.1]{Na} and \cite{vM}. One starts from one fixed finitely presented group whose word problem has the degree $\halt$, which exists by simulation of a universal machine; from a word one computes a group presentation with a fixed number of generators and relations that is trivial if and only if the word is; and from the presentation a manifold.
+\item[(N)] Novikov, see \cite{VKF,CL}: for $d\ge5$ no closed connected PL $d$-manifold $M$ is recognisable. More precisely there is a computable map from programs $p$ to triangulated homology $d$-spheres $\Sigma_p$ such that $\Sigma_p$ is the PL sphere if $p$ halts and has a nontrivial fundamental group otherwise. If $p$ halts, $M\#\Sigma_p$ is $M$. Otherwise the fundamental group of $M\#\Sigma_p$ is a free product that needs more generators than that of $M$ (Grushko), so $M\#\Sigma_p$ is not $M$.
+\end{itemize}
+
+\section{Three lemmas}\label{lemmas}
+\begin{lemma}[convergence]\label{conv} For $\eps>0$ and computable $\la_d,\la_0$ the weights satisfy \textup{(W3)}, uniformly for $|\la_d|,|\la_0|\le L$. Hence, if $S\subset\K_d$ is computable from $A$, then $\sum_{T\in S}O(T)w(T)$ is computable from $A$ for every observable $O$.\end{lemma}
+\begin{proof} A complex $T\in\K_d$ with $N_d=n$ has at most $(d+1)n$ vertices, and it is given by $n$ sets of $d+1$ vertices. So there are at most $((d+1)n)^{(d+1)n}$ such $T$, and
+\[\sum_{N_d>m}(1+N_d)^kw\le\sum_{n>m}(1+n)^k\,((d+1)n)^{(d+1)n}\,e^{(|\la_d|+(d+1)|\la_0|)n-\eps n^2}.\]
+The logarithm of the factor with powers of $n$ grows like $n\log n$ only. So for $n\ge n_1$, with a computable $n_1$, each term is at most $e^{-\eps n^2/2}$, and the tails have computable bounds that tend to $0$. For the second statement add the finitely many terms with $N_d\le m$, computed with enough accuracy; $A$ says which $T$ belong to $S$, and (W3) bounds the rest.\end{proof}
+
+\begin{lemma}[listing]\label{list} $\Tri(M)$ is infinite and listable without repetition. The set of pairs $(T,T')$ in $\T_d\times\T_d$ with $|T|$ PL homeomorphic to $|T'|$ is listable. If $\Tri(M)$ is decidable, then $M$ is recognisable. For $d\le4$ the set $\T_d$ is decidable, and $\Tri(M)$ is decidable if and only if $M$ is recognisable.\end{lemma}
+\begin{proof} Apply all finite sequences of bistellar moves to one triangulation and drop isomorphic copies. By (P) this lists exactly $\Tri(M)$, which is infinite because a move can add a vertex in the interior of a $d$-simplex. Doing this for all $T\in\T_d$ in parallel gives the pairs. A program that decides $\Tri(M)$ decides, for a triangulated manifold, whether it is $M$. For $T\in\K_d$ with $d\le4$ one checks that $T$ is connected and that every vertex link is a sphere of dimension $d-1\le3$. For dimension 1 and 2 this is a count (a cycle; a connected closed surface with Euler characteristic 2). For dimension 3 one first checks that the link is a closed 3-manifold and then uses (R).\end{proof}
+Geroch and Hartle expect that four-manifolds can be recognised among the simplicial complexes. This argument shows that they can; Nabutovsky \cite{Na} has the same remark. It covers every complex $T$ whose space is a closed \emph{topological} 4-manifold: the vertex links in $T$ are then simply connected closed 3-manifolds, hence spheres by Perelman's theorem \cite{MT}.
+
+\begin{lemma}[not yet listed]\label{core} Let $S\subset\mathbb N$ be infinite and listed without repetition by a program, as $f(0),f(1),\dots$. Let $(v_i)_{i\in\mathbb N}$ be real numbers, computable from $A$ by one program, with $v_i>0$ for all $i$ outside a finite set. Suppose that $\sum_{i\in S}v_i$ converges absolutely, with sum $\sigma$. Then $S$ can be computed from $A$ and $\sigma$. In particular, if $(v_i)$ and $\sigma$ are computable, then $S$ is decidable.\end{lemma}
+\begin{proof} Choose $i_0$ such that $v_i>0$ for all $i\ge i_0$, and then $s_0$ such that $f(k)\ge i_0$ for all $k\ge s_0$. These are two fixed integers, and the program contains them. Let $z_s=\sum_{k<s}v_{f(k)}$. Given $i$, decide as follows.
+
+If $i<i_0$, answer whether $i$ is among $f(0),\dots,f(s_0-1)$. This is correct, since later members of the list are at least $i_0$.
+
+If $i\ge i_0$, search for an $s\ge s_0$ with $\sigma-z_s<v_i$. The search ends, because $z_s\to\sigma$ and $v_i>0$, and because a strict inequality can be confirmed by approximations. Then answer whether $i$ is among $f(0),\dots,f(s-1)$. This is correct: if $i=f(k)$ with $k\ge s$, then $v_i\le\sum_{j\ge s}v_{f(j)}=\sigma-z_s$, because all terms of this sum are positive, a contradiction.\end{proof}
+\begin{remark}[finite advice]\label{advice} We do not say how to find $i_0$ and $s_0$. This is not needed. ``Decidable'' means that a program exists, and a program may contain any two integers. But the lemma does not give one program for all manifolds or for all couplings, and we do not claim that.\end{remark}
+For $i\notin S$ the search ends because $v_i>0$. This is the reason why growing observables are required to grow on all complexes, not only on the triangulations of $M$.
+
+\section{One manifold}\label{single}
+\begin{prop}[listable families]\label{family} Let $S\subset\K_d$ be infinite and listable, let the couplings be computable, $\eps>0$, and let $O$ be one-sided for $S$. Then $Z_S=\sum_{T\in S}w(T)$, the mean $\mean O_S$, and the set $S$ have the same Turing degree.\end{prop}
+\begin{proof} From $S$ to the numbers: Lemma~\ref{conv}, applied to $w$ and $Ow$; the denominator $Z_S$ is not zero.
+
+From $Z_S$ to $S$: Lemma~\ref{core} with $v_T=w(T)$ and $\sigma=Z_S$.
+
+From $r=\mean O_S$ to $S$: suppose $O-r>0$ outside a finite set, and let $v_T=(O(T)-r)\,w(T)$. These numbers are computable from $r$, they are positive outside a finite set, and
+\[\sum_{T\in S}v_T=\sum_{T\in S}O(T)w(T)-r\,Z_S=0 .\]
+Lemma~\ref{core} with $A=r$ and $\sigma=0$ computes $S$ from $r$. If $O-r<0$ outside a finite set, use $-v_T$. If $O(T)=r$ for some $T$, for instance because $\mean{N_d}$ happens to be an integer, then $v_T=0$; only finitely many $T$ are concerned, and the lemma allows this.\end{proof}
+
+\begin{theorem}[one manifold]\label{one} Let $M$ be a closed connected PL manifold of dimension $d\ge2$, let the couplings be computable, and $\eps>0$.
+\begin{itemize}\itemsep0pt
+\item[(a)] $Z_M\eqT\Tri(M)$. So $Z_M$ is a computable number if and only if $\Tri(M)$ is decidable; for $d\le4$, if and only if $M$ is recognisable.
+\item[(b)] The same holds for $\mean{N_d}_M$, for $\mean O_M$ with every growing $O$, and for the probability $P(N_d\le n)$ for every $n$ for which it is not zero.
+\end{itemize}\end{theorem}
+\begin{proof} By Lemma~\ref{list}, Proposition~\ref{family} applies to $S=\Tri(M)$. Growing observables are one-sided. For the probability take $O(T)=1$ if $N_d(T)\le n$ and $O(T)=0$ otherwise. Its mean is $P>0$, so $O-P=-P<0$ for all $T$ outside the finite set $N_d\le n$.\end{proof}
+The hard direction of (a) is Nabutovsky's in substance, and (b) for one other family is Tadaki's; see Section~\ref{intro}.
+
+\begin{cor}[dimension]\label{dim} Let the couplings be computable, $\eps>0$. The numbers in Theorem~\ref{one} are
+\begin{itemize}\itemsep0pt
+\item computable for every $M$ if $d=2$, and for every orientable $M$ if $d=3$;
+\item not computable for $d=4$ and $M=\#n(\SxS)$, $n\ge9$, and for every other PL unrecognisable $M$; for $M=S^4$ they are computable if and only if $S^4$ is recognisable;
+\item not computable for $d\ge5$, whatever $M$ is, the spheres included.
+\end{itemize}
+For $d\ge5$ and every $M$, and for $d=4$ and $M=\#k(\SxS)$ with the $k$ of \textup{(M)}, they have exactly the degree of the halting problem.\end{cor}
+\begin{proof} $d=2$: classification of surfaces. $d=3$: (R), where both orientations are compared. $d\ge4$: (U4) and (N), with Lemma~\ref{list}. Degree: $p$ halts if and only if $T_p\in\Tri(M)$, or a triangulation of $M\#\Sigma_p$ is in $\Tri(M)$. So $\halt\leT\Tri(M)$, and $\Tri(M)\leT\halt$ because $\Tri(M)$ is listable.\end{proof}
+If triangulations are collected by their topological type and not by their PL type, $M=\#n(\SxS)$ with $n\ge7$ is enough. The set $\Tri$ is still listable: search for a proof that the fundamental group is trivial, and then check that the intersection form is even, with signature $0$ and rank $2n$; by Freedman \cite{Fr} this characterises $M$ up to homeomorphism among the simply connected closed PL 4-manifolds.
+
+\begin{cor}[only from below]\label{below} $Z_M$ is the limit of an increasing computable sequence. So is $\mean O_M$ for every growing $O$. If $\Tri(M)$ is not decidable, no computable function of $n$ bounds the number of steps after which the error is below $2^{-n}$.\end{cor}
+\begin{proof} For $Z_M$ take the partial sums $z_s$. For $r=\mean O_M$ let $e_s$ be the partial sums of $Ow$ along a list of $\Tri(M)$, and wait until all $T\in\Tri(M)$ with $O(T)\le r$ have appeared. From then on $e_s-rz_s=-\sum(O-r)w<0$, summed over the $T$ not yet listed. So the partial mean $e_s/z_s$ lies below $r$, and each new $T$ has $O(T)>r$ and raises it. A computable bound for the number of steps would make the limit computable.\end{proof}
+So a complete list, whatever its order, in the end \emph{underestimates} the mean volume, and no computable rule says by how much. Nabutovsky and Ben-Av \cite{NB} drew a similar conclusion for simulations: no computable function of the volume bounds the number of moves that connect two triangulations of an unrecognisable $M$. A numerical study of this question for $S^4$ is \cite{AJ}.
+
+\begin{cor}[the tuned coupling]\label{tuned} Fix computable $\la_0$ and $\eps>0$, and let $V(\la)=\mean{N_d}_M$ at $\la_d=\la$. Then $V$ is strictly decreasing, and it takes every value above the smallest number $N_{\min}$ of $d$-simplices in a triangulation of $M$ exactly once. For every computable $V_0>N_{\min}$ the coupling $\la^*$ with $V(\la^*)=V_0$ has the same degree as $\Tri(M)$. So for an unrecognisable $M$ the bare cosmological constant that is tuned to a prescribed computable mean volume is not a computable number.\end{cor}
+\begin{proof} The derivative of $V$ is minus the variance of $N_d$, which is negative. As $\la\to\infty$, the smallest triangulations win and $V\to N_{\min}$. As $\la\to-\infty$, each $T$ loses against every larger $T'$ by the factor $e^{\la(N_d(T')-N_d(T))}$, so $P(N_d\le m)\to0$ for each $m$ and $V\to\infty$. Now $v_T=(N_d(T)-V_0)w(T)$ is computable from $\la^*$, and its sum over $\Tri(M)$ is zero. By Lemma~\ref{core} $\Tri(M)\leT\la^*$. Conversely $\Tri(M)$ computes $V(\la)$ for all rational $\la$, uniformly by Lemma~\ref{conv}, and $\la^*$ is found by searching for rational $\la'<\la''$ at small distance with $V(\la')>V_0>V(\la'')$.\end{proof}
+This shows that ``computable couplings'' is a real hypothesis. At $\la^*$ the mean volume is a computable number, for instance an integer, although $M$ is not recognisable. For arbitrary couplings Lemma~\ref{core} says that $\Tri(M)$ is computable from $\mean O_M$ together with the couplings. The corollary does not concern the parameter $\bar V$ in a volume-fixing term $\eps(N_4-\bar V)^2$. That is an input, and in general it is not equal to the mean.
+
+\begin{cor}[other observables]\label{otherobs} Let $\Tri(M)$ be undecidable. For every observable $O$ there is at most one computable $t$ for which $\mean{O+tN_d}_M$ is computable.\end{cor}
+\begin{proof} If $t\ne t'$ are two such numbers, the difference $(t-t')\mean{N_d}_M$ is computable, against Theorem~\ref{one}.\end{proof}
+
+\begin{remark}[no regulator]\label{noeps} Let $\eps=0$. For a single $M$ of dimension four it is not known whether the number of triangulations with $n$ simplices is at most $C^n$. At every computable coupling at which the sums converge, a computable $Z_M$, or a computable mean of a growing observable, still makes $\Tri(M)$ decidable; the proof is the same, because Lemma~\ref{core} needs convergence only. For Theorem~\ref{sc} below this is so too, where its sums converge. Conversely, let $M$ be recognisable and let $\la_d$ lie strictly above the critical value for the given $\la_0$. Then $Z_M$ is computable: with a rational $\mu$ in between, the sum of $e^{\la_0N_0}$ over $T\in\Tri(M)$ with $N_d=n$ is at most $Ce^{\mu n}$, which gives (W3). On the critical value itself this direction is not proved. The proofs of Theorems~\ref{curv} and \ref{once} below do need $\eps>0$: with $\eps=0$ the sum over all triangulations of all 4-manifolds, which both use, diverges.\end{remark}
+
+\section{Total curvature as a function of Newton's constant}\label{curvsec}
+In a triangulation with equal edges the curvature sits on the triangles. Let $a=\arccos\frac14$ be the dihedral angle of the regular 4-simplex. The deficit angle at a triangle that lies in $q$ four-simplices is $2\pi-qa$. Let $R(T)$ be the sum of the deficit angles over all triangles. In this section $d=4$, $M$ is fixed and $\chi$ is its Euler characteristic. Each 4-simplex has ten triangles, so
+\begin{equation}\label{R}R=2\pi N_2-10aN_4=4\pi(N_0-\chi)+(4\pi-10a)N_4 .\end{equation}
+The second form uses $N_2=2(N_0-\chi)+2N_4$, which follows from $\chi=N_0-N_1+N_2-N_3+N_4$, $2N_3=5N_4$ and $2N_1-3N_2+4N_3-5N_4=0$. In units of the area $\alpha$ of a triangle, $2R$ is the integral of the scalar curvature. So the Einstein term $\frac1{16\pi G}\int\!\sqrt g\,\mathcal R$ is $KR$ with $K=\alpha/(8\pi G)$, for $\hbar=1$.
+
+$R$ is not one-sided. By \eqref{R} it tends to $+\infty$ if one adds vertices by moves $1\to5$, each of which changes $R$ by $4\pi+4(4\pi-10a)>0$. It tends to $-\infty$ if one takes connected sums with boundaries of cyclic polytopes, where $N_4$ grows like $N_0^2$, because $4\pi-10a<0$. So Theorem~\ref{one}(b) does not apply to the mean of $R$. But the following holds.
+
+\begin{theorem}[total scalar curvature]\label{curv} Let $M$ be an unrecognisable closed 4-manifold, $\la_4$, $\la_0$ and $\eps>0$ computable, and $w_K=w\,e^{KR}$. Let $\mean R_K$ be the mean of $R$ over $\Tri(M)$ with the weights $w_K$. On no interval $K_1<K<K_2$ is there an algorithm that computes $\mean R_K$ for all rational $K$ in the interval.\end{theorem}
+\begin{proof} Suppose there is one. We show that then a partition function is computable. Let $K_0$ be a rational number in the interval and $h>0$ rational with $[K_0-h,K_0+h]\subset(K_1,K_2)$. Write $Z(K)=\sum_{\Tri(M)}w_K$, and fix $T_0\in\Tri(M)$. By \eqref{R} there is a rational $C$ with $|R|\le CN_4$, so by Lemma~\ref{conv} all sums below converge, with computable tail bounds.
+
+\emph{Step 1: ratios of partition functions.} $\mean R_K$ is the derivative of $\log Z(K)$, and its own derivative is a variance, which is at most $C^2\mean{N_4^2}_K$ and hence bounded by one constant for all $K$ in $[K_0-h,K_0+h]$. So Riemann sums compute the integral of $\mean R_K$ from $K_0$ to $K_0+s$ with a known error. This gives a program for
+\[G(s)=\frac{Z(K_0+s)}{Z(K_0)}=\mean{e^{sR}}_{K_0}\qquad(s\text{ rational},\ |s|\le h).\]
+
+\emph{Step 2: all moments.} For every rational $\rho\ge0$ we have $\mean{e^{\rho|R|}}_{K_0}\le B(\rho)$ with a computable number $B(\rho)$: bound the sum over $\Tri(M)$ by the sum of $e^{\rho CN_4}w_{K_0}$ over all of $\T_4$, divided by $w_{K_0}(T_0)$. The moments are $m_j=\mean{R^j}_{K_0}=G^{(j)}(0)$. The $j$-th difference quotient of $G$ with step $\delta$, $j\delta\le h$, equals $G^{(j)}(\xi)$ for some $\xi\in[0,j\delta]$. It differs from $m_j$ by at most $j\delta\,(j+1)!\,B(1+h)$, because $|G^{(j+1)}|\le\mean{|R|^{j+1}e^{h|R|}}_{K_0}\le(j+1)!\,\mean{e^{(1+h)|R|}}_{K_0}$ on $[0,h]$. So one program computes $m_j$ for all $j$.
+
+\emph{Step 3: the characteristic function.} $g(t)=\mean{e^{itR}}_{K_0}=\sum_jm_j(it)^j/j!$, and the $j$-th term is at most $2^{-j}B(2|t|)$. So $g(t)$ is computable, by one program for all rational $t$, and $g$ is Lipschitz continuous with a computable constant.
+
+\emph{Step 4: one probability.} The number $R$ determines the pair $(N_0,N_4)$. Otherwise \eqref{R} would make $a/\pi$ rational; but then $2\cos a=\frac12$ would be a sum of two roots of unity and so an algebraic integer, which it is not. Fix $T_1\in\Tri(M)$, let $R_1=R(T_1)$, and let $p_1$ be the probability of $R=R_1$ at $K_0$. Then
+\[\frac1Y\int_0^Y\mathrm{Re}\bigl[g(t)e^{-itR_1}\bigr]dt=p_1+\sum_{R'\ne R_1}P(R')\,\frac{\sin Y(R'-R_1)}{Y(R'-R_1)} ,\]
+and the last sum is at most $\sum_{R'\ne R_1}P(R')\min\bigl(1,\frac1{Y|R'-R_1|}\bigr)$. To make it small, choose $m$ such that $P(N_4>m)$ is small by the computable tail bound. There are finitely many pairs $(N_0,N_4)$ with $N_0\le5N_4$, $N_4\le m$ that differ from the pair of $T_1$. Their values in \eqref{R} differ from $R_1$, and a program finds a positive lower bound for the differences. So it can choose $Y$. Hence $p_1$ is a computable number.
+
+\emph{Step 5: the partition function.} $w_{K_0}(T)$ depends only on $(N_0,N_4)$. So $p_1=q\,w_{K_0}(T_1)/Z(K_0)$, where $q\ge1$ is the number of $T\in\Tri(M)$ with the same $(N_0,N_4)$ as $T_1$. This is a fixed integer, and the program may contain it. (With symmetry factors it is a fixed positive rational number.) So $Z(K_0)$ is computable. By \eqref{R} the weights $w_{K_0}$ have the form \eqref{w4} with computable couplings, up to a constant factor. This contradicts Theorem~\ref{one}(a).\end{proof}
+The theorem excludes one program for all rational $K$ in an interval. Whether $\mean R_K$ is a computable number at one given $K$ stays open.
+
+\section{Sums over many manifolds}\label{many}
+In this section $d=4$, unless another dimension is named, the couplings are computable and $\eps>0$. By Lemma~\ref{list} the set $\T_4$ of all triangulations of all closed connected 4-manifolds is decidable. A program lists it without repetition as $T_1,T_2,\dots$ with $N_4$ not decreasing. Let $w_i=w(T_i)$ and $\Hom=\{(i,j):|T_i|\text{ is }|T_j|\}$.
+
+\subsection{Each manifold once}
+The recipe of Geroch and Hartle eliminates duplicates. In this spirit we choose for each manifold its first member in the list, which is a triangulation with the fewest 4-simplices. Let $\Rep$ be the set of the indices of these first members, and
+\[W=\sum_{i\in\Rep}w_i,\qquad\mean O_{\mathrm{once}}=\frac1W\sum_{i\in\Rep}O(T_i)w_i .\]
+\begin{theorem}[each manifold once]\label{once} $W$, $\mean{N_4}_{\mathrm{once}}$ and $\mean O_{\mathrm{once}}$ for every growing $O$ have exactly the degree of the halting problem. In particular they are not computable numbers.\end{theorem}
+\begin{proof} (1) Let $S$ be the complement of $\Rep$ in $\mathbb N$. It is listable, since $i\in S$ if and only if bistellar moves join $T_i$ to some $T_j$ with $j<i$. It is infinite, since every manifold has infinitely many triangulations.
+
+(2) $X=\sum_iw_i$ is computable by Lemma~\ref{conv}. So $\sum_{i\in S}w_i=X-W$ is computable from $W$, and Lemma~\ref{core} gives $S\leT W$, hence $\Rep\leT W$. For $r=\mean O_{\mathrm{once}}$ let $v_i=(O(T_i)-r)w_i$. The sum of $v_i$ over all $i$ is computable from $r$ by Lemma~\ref{conv}. The sum over $\Rep$ is zero. So the sum over $S$ is computable from $r$, and $v_i>0$ with finitely many exceptions. Lemma~\ref{core} gives $\Rep\leT r$.
+
+(3) $\Hom\leT\Rep$: starting from $T_i$, list the triangulations of the same manifold until one appears whose index is in $\Rep$. This happens, and it happens for one index only, $\mathrm{rep}(i)$. Then $(i,j)\in\Hom$ if and only if $\mathrm{rep}(i)=\mathrm{rep}(j)$.
+
+(4) By (M), $\halt\leT\Tri(\#k(\SxS))\leT\Hom$, and $\Hom\leT\halt$ since $\Hom$ is listable.
+
+(5) $W$ and $\mean O_{\mathrm{once}}$ are computable from $\Rep$ by Lemma~\ref{conv}, and $\Rep\leT\Hom$.\end{proof}
+The numbers depend on the chosen list, but the theorem holds for every list by a program. There is also a direct picture. Begin with all $T_i$ as separate manifolds and merge two classes when moves have joined them. The sum of the weights of the first members falls to $W$. When two classes with first members $i<j$ merge, the weight $w_j$ is lost for good. So once the sum exceeds $W$ by less than each of $w_1,\dots,w_n$, nothing among $T_1,\dots,T_n$ will merge any more, and all coincidences among them are known. A computable $W$ would say when this moment has come.
+
+\subsection{A fixed number of vertices}\label{fixedn}
+Geroch and Hartle first fix the number $n$ of vertices, form the mean $\mean A_n$ over the four-manifolds with one simplicial representation each, and then let $n\to\infty$. Our regulated sum is not this limit. For fixed $n$ we can say the following. Let $\Rep_n$ contain, among the triangulations with exactly $n\ge6$ vertices, the first member of each manifold, let $B_n=\sum_{i\in\Rep_n}w_i$, and let $\mean O_n$ be the mean over $\Rep_n$.
+\begin{prop}\label{vertices} Each $B_n$ and each $\mean O_n$ is a computable number, but no program computes $B_n$ for all $n$. There is an observable $O$ with values $0$ and $1$ such that no program computes $\mean O_n$ for all $n$.\end{prop}
+\begin{proof} $B_n$ is a finite sum of computable numbers. A program may contain the finite list $\Rep_n$, so each $B_n$, and each $\mean O_n$, is computable.
+
+Suppose one program computes $B_n$ for all $n$. Let $X_n$ be the sum of $w$ over all triangulations with $n$ vertices, a finite set that a program can write down. List those that are not in $\Rep_n$ until the weight still missing from $X_n-B_n$ is less than the smallest weight in the finite set. Then the list is complete, $\Rep_n$ is known, and as in step (3) above one decides which of the triangulations with $n$ vertices are the same manifold. Given any two triangulations, moves $1\to5$, each of which adds one vertex, bring them to the same $n$. So $\Hom$ would be decidable, against (M).
+
+For the last statement let $O(T)=1$ if $T$ is the first triangulation in the list with $N_0(T)$ vertices, and $O(T)=0$ otherwise. The first triangulation with $n$ vertices always lies in $\Rep_n$. So $\mean O_n$ is its weight divided by $B_n$, and a program for $\mean O_n$ would give one for $B_n$.\end{proof}
+This $O$ is artificial. For $\mean{N_4}_n$ at one coupling we have no such result: $N_4-r_n$ has both signs, and the finite advice of Lemma~\ref{core} is not available for all $n$ at once. Whether the limit $n\to\infty$ exists is not known, and we say nothing about it.
+
+\subsection{Simply connected spacetimes}
+\begin{theorem}\label{sc} Sum over all triangulations of all simply connected closed 4-manifolds. The partition function and the mean of every growing observable have exactly the degree of the halting problem.\end{theorem}
+\begin{proof} The set $S$ of these triangulations is infinite and listable: $\T_4$ is decidable, and if a finitely presented group is trivial, a search finds a proof of it. Proposition~\ref{family} applies to $S$. By (M), $p$ halts if and only if $T_p\in S$, so $\halt\leT S$; and $S\leT\halt$ because $S$ is listable.\end{proof}
+Here no manifold and no representative is chosen. Nabutovsky \cite{Na} names weights that are zero or one according to whether $T$ is simply connected as an example for his sums.
+
+\subsection{All triangulations}
+\begin{theorem}\label{all} Let $d\le4$ and sum over all triangulations of all closed connected $d$-manifolds, with the weight $w(T)$ for each. The partition function $X$ and the mean of every observable are computable numbers.\end{theorem}
+\begin{proof} $\T_d$ is decidable by Lemma~\ref{list}. Use Lemma~\ref{conv}.\end{proof}
+Nabutovsky \cite[Section 3]{Na} makes the same point: the difficulty needs weights that depend on the topology in a way that homology does not see. The sum over all triangulations contains more terms than the sum in Theorem~\ref{sc}, and it is easier.
+\begin{remark}[higher dimension] Theorem~\ref{all} does not extend to all $d$. Let $\Sigma$ be a closed PL manifold of dimension $d-1$ with a triangulation. Its suspension is a triangulated PL $d$-manifold if and only if $\Sigma$ is the PL sphere, because the links of the two new vertices are $\Sigma$. For $d\ge6$ the sphere $S^{d-1}$ is not recognisable by (N). So $\T_d$ is listable but not decidable, and $X$ is not computable by Proposition~\ref{family}. For $d=5$ the links are 4-manifolds. So $\T_5$ is decidable, and $X$ is computable, if and only if $S^4$ is recognisable.\end{remark}
+
+\section{Integrals over edge lengths, with cutoffs}\label{reggesec}
+In Regge calculus \cite{Re} the edge lengths are variable. Geroch and Hartle integrate over them for each simplicial manifold and then sum over the manifolds. Let $0<b_1<b_2$ be rational cutoffs. For $T\in\T_4$ let $U_T$ be the set of all edge lengths in $[b_1,b_2]^{N_1}$ for which every 4-simplex is a nondegenerate Euclidean simplex. Let $I_T=\Lambda V_4-\kappa\sum_{\text{triangles}}(\text{area})\,(\text{deficit angle})$ be the Regge action, with computable $\Lambda$, $\kappa$ and the total volume $V_4$, and let
+\begin{equation}\label{wR}w(T)=e^{-\eps N_4^2}\int_{U_T}e^{-I_T(\ell)}\,d\ell .\end{equation}
+\begin{theorem}\label{regge} The weights \eqref{wR} satisfy \textup{(W1)}, \textup{(W2)}, \textup{(W3)} on $\T_4$. Hence Theorem~\ref{one} for $d=4$, the statements of Corollary~\ref{dim} for $d=4$, Corollaries~\ref{below} and \ref{otherobs}, Theorems~\ref{once}, \ref{sc}, \ref{all} for $d=4$ and Proposition~\ref{vertices} hold for them, for observables that are functions of the triangulation alone.\end{theorem}
+\begin{proof} The proofs in Sections~\ref{single} and \ref{many} use only the three properties, and they need them only on $\T_4$, which is decidable and contains all sets $S$ that occur.
+
+(W1): $U_T$ contains all lengths near the point where all of them are equal to $(b_1+b_2)/2$, and the integrand is positive.
+
+(W3): volumes, areas and angles are bounded, and $N_1,N_2\le10N_4$. So $|I_T|\le CN_4$ and $w(T)\le(1+b_2)^{10N_4}e^{CN_4-\eps N_4^2}$ with a computable $C$. Continue as in Lemma~\ref{conv}.
+
+(W2): The shape of a 4-simplex is described by the Gram matrix of the edge vectors at one vertex, whose entries are polynomials in the squared lengths. $U_T$ is given by the condition that for each 4-simplex the four leading principal minors are positive. Divide $[b_1,b_2]^{N_1}$ into small rational cubes. Whether a closed cube lies in $U_T$, or does not meet $U_T$, or neither, can be decided, since these are statements about polynomial inequalities \cite{Tar}. The cubes of the third kind meet the zero set of one of the minors. These are polynomials that are not identically zero, so the zero sets have measure zero, and the total volume of these cubes tends to zero as the cubes shrink. On these cubes the integrand is at most $e^{CN_4}$. On a closed cube inside $U_T$ all simplices are nondegenerate, and the integrand is a computable function with a computable modulus of continuity. So the integral can be computed with a known error, by one program for all $T$.\end{proof}
+With variable lengths $N_4$ is the number of simplices, not the volume. We do not treat observables that depend on the edge lengths. For the volume $V_4$ itself it is not clear that its mean at fixed $T$ tends to infinity, since simplices may be almost degenerate. Other measures, for instance powers of the lengths, and other actions are allowed whenever (W1) to (W3) hold. Without the upper cutoff convergence is a separate problem, because the conformal mode makes the action unbounded below.
+
+\section{A contrast: causal triangulations}\label{cdt}
+In causal dynamical triangulations \cite{ReviewCDT} spacetime has a preferred time with a fixed spatial manifold. Let $\Sigma$ be a closed connected orientable 3-manifold, usually $S^3$, and $t\ge1$ a number of time steps. A \emph{causal triangulation} is a 4-dimensional triangulated manifold $T$ with a time in $\{0,\dots,t\}$ for each vertex, such that every simplex meets at most two neighbouring times, each slice $T_j$, the full subcomplex on the vertices of time $j$, is a triangulation of $\Sigma$, and the part $T[j,j+1]$ on the vertices of two neighbouring times is a 4-manifold with boundary $T_j\cup T_{j+1}$.
+\begin{theorem}\label{causal} With $\eps>0$ and computable couplings, the partition function of causal triangulations and the means of all observables are computable numbers. The sum $\sum_Te^{iS(T)}e^{-\eps N_4^2}$ with a real computable action $S$ is computable too. The same holds for periodic time.\end{theorem}
+\begin{proof} By Lemma~\ref{conv}, which covers all pure complexes (the finitely many labellings by times add a factor $(t+1)^{N_0}$ at most), it is enough that the set of causal triangulations is decidable. All conditions are checked slice by slice and link by link. The only topological questions are whether a slice is $\Sigma$, whether a link is $S^3$, and whether the link of a boundary vertex is a 3-ball. The first two are answered by (R). For the third, glue a cone to the boundary sphere and test for $S^3$.\end{proof}
+No topological question is hidden in the parts between the slices: $T[j,j+1]$ is automatically $\Sigma\times[0,1]$. Let $h$ be the function that is linear on simplices, $0$ on $T_j$ and $1$ on $T_{j+1}$. Since $T_j$ is a full subcomplex, $\{h\le\frac12\}$ is a regular neighbourhood of $T_j$, and since $T_j$ is a boundary component, uniqueness of regular neighbourhoods \cite{RS} makes it a collar $T_j\times[0,\frac12]$. The same holds from above, and the two collars meet in $\{h=\frac12\}$.
+
+So the non-computability disappears when a preferred time with a fixed spatial manifold is imposed. It also disappears when all triangulations are counted (Theorem~\ref{all}) and for every recognisable $M$. It comes from four-dimensional topology, not from the size of the sum. In the theorem we do not claim anything about ratios of sums with the weight $e^{iS}$, since the denominator might vanish.
+
+\section{How much information is in the digits?}\label{digits}
+A number of the degree of the halting problem need not be random. Chaitin's halting probability \cite{Ch} is random: its first $n$ binary digits cannot be compressed by more than a constant. $Z_M$ is far from this.
+\begin{prop}\label{kolm} Let the couplings be computable and $\eps>0$. There is a constant $C$, which depends on $M$ and the couplings, such that for all $n\ge2$ the first $n$ binary digits of $Z_M$ can be produced by a program of length at most $C\sqrt n\log n$, if $n$ is given.\end{prop}
+\begin{proof} By the proof of Lemma~\ref{conv} there is a computable $m=O(\sqrt n)$ such that the $T$ with $N_d>m$ contribute less than $2^{-n-2}$. Let $q$ be the \emph{number} of $T\in\Tri(M)$ with $N_d\le m$. Given $q$, list $\Tri(M)$ until $q$ such members have appeared. Then all of them are known, and $Z_M$ is known up to $2^{-n-1}$. This leaves two choices for the first $n$ digits, so one more bit is enough. And $q$ is at most $m((d+1)m)^{(d+1)m}$, so it has $O(m\log m)=O(\sqrt n\log n)$ bits.\end{proof}
+By contrast, the mean energy in Tadaki's example is random in a sense that he makes precise \cite{Ta}. Our bound uses the term $\eps N_d^2$, which makes large triangulations so rare that few of them matter for the first $n$ digits. We have no such bound for $\eps=0$.
+
+\section{Remarks}\label{remarks}
+\paragraph{A conjecture of Nabutovsky.} In \cite[Section 3.1]{Na} he considers sums $\sum_Mc(M)Z_M$, where $Z_M$ has the weights $\exp(c_2N_2-c_4N_4)$ and the coefficients $c(M)\ge0$ are not all zero. They are supposed to converge for all $(c_2,c_4)$ in an open set $U$. He conjectures that the values at all rational points of $U$, given to any accuracy, solve the halting problem. If $c$ is $1$ for one $M$ for which $\Tri(M)$ has the degree $\halt$, or for all simply connected $M$, and $0$ otherwise, then one rational point of $U$ is enough, by Lemma~\ref{core}. For general real coefficients one point is not enough. Take two manifolds, $c(M_0)=1$ and $c(M_1)=(q-Z_{M_0})/Z_{M_1}$ with a rational $q>Z_{M_0}$; the sum at this point is $q$. This does not touch the conjecture, which uses an open set.
+
+\paragraph{Fixed accuracy.} Our theorems concern arbitrary accuracy. Nabutovsky's theorem quoted in Section~\ref{intro} is complementary: below an explicit error no approximation can be proved to be correct in a given axiom system. Hartle \cite{Ha} explains what non-computable predictions would mean in practice. A given accuracy needs finitely many manifolds, and their classification can succeed by special arguments; but a better accuracy may need new ideas each time. Our proofs contain no bounds on computing time, so they do not say how much work the first $n$ digits need.
+
+\paragraph{What a reader should check.} The proofs are complete, apart from the quoted theorems in Section~\ref{defs}. The parts to read with most care are Lemma~\ref{core}, steps (2) and (3) of Theorem~\ref{once}, and Theorem~\ref{curv}. The topological input is quoted, not proved. The number $9$ rests on a recent preprint.
+
+\paragraph{Program.} \texttt{programs/toy\_check.py} tests the decision procedures on finite toy models in exact rational arithmetic: Lemma~\ref{core} for the partition function, for a mean, also when the mean is equal to a value of the observable, and for ``each class once''. In 300 random models all 187200 decisions are right. As a control the procedure for the mean is also run without the number $s_0$ of Lemma~\ref{core}, and it then gives wrong answers. The program also checks the identities for $N_2$ and $R$ in Section~\ref{curvsec} on 120 triangulations of $S^4$ made by random bistellar moves. It is a check of the logic and of the counting only. No proof depends on it.
+
+\paragraph{What is checked in Lean.} The abstract part of the argument is proved in Lean~4 with Mathlib, with only the three standard axioms (folder \texttt{lean}). It speaks of numbered lists and computable sequences of real numbers and says nothing about manifolds. That a manifold is not recognisable enters as a hypothesis, in the form ``this listed set is not decidable''. The formal statements are: Lemma~\ref{core} for computable $v$ and $\sigma$ (\texttt{core}); under that hypothesis, a convergent sum of positive computable weights over the listed set is not computable (\texttt{partition\_function}), and neither is the mean of a computable observable that lies above its mean, or below it, with finitely many exceptions (\texttt{mean\_not\_computable} and a primed version); for a listable equivalence relation that is not decidable, the sum $W$ over the first members of the classes is not computable, if the sum over all indices is (\texttt{once\_not\_computable}); and a sum over all indices with a computable tail bound is computable (\texttt{total\_computable}). Not in Lean are Lemmas~\ref{conv} and \ref{list}, the converse directions, Turing degrees, the mean values in Theorem~\ref{once}, Corollary~\ref{tuned}, Theorems~\ref{curv}, \ref{sc}, \ref{regge} and \ref{causal}, and all of the topology.
+
+\paragraph{Use of AI.} Artificial intelligence was used for assistance. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\itemsep0pt
+\bibitem{AM} M.~E.~Agishtein, A.~A.~Migdal, Critical behavior of dynamically triangulated quantum gravity in four dimensions, Nucl.\ Phys.\ B 385 (1992) 395--412, arXiv:hep-lat/9204004.
+\bibitem{ReviewCDT} J.~Ambj\o rn, A.~G\"orlich, J.~Jurkiewicz, R.~Loll, Nonperturbative quantum gravity, Phys.\ Rep.\ 519 (2012) 127--210, arXiv:1203.3591.
+\bibitem{AJ} J.~Ambj\o rn, J.~Jurkiewicz, Computational ergodicity of $S^4$, Phys.\ Lett.\ B 345 (1995) 435--440, arXiv:hep-lat/9411008.
+\bibitem{BHP} W.~W.~Boone, W.~Haken, V.~Po\'enaru, On recursively unsolvable problems in topology and their classification, in: Contributions to Mathematical Logic (Hannover 1966), North-Holland, 1968, 37--74.
+\bibitem{Bu} R.~A.~Burke, PL recognition after two $\SxS$ stabilisations is PSPACE-hard, arXiv:2609.15890.
+\bibitem{Ca} S.~Carlip, Dominant topologies in Euclidean quantum gravity, Class.\ Quantum Grav.\ 15 (1998) 2629--2638, arXiv:gr-qc/9710114.
+\bibitem{Ch} G.~J.~Chaitin, A theory of program size formally identical to information theory, J.\ ACM 22 (1975) 329--340.
+\bibitem{CL} A.~V.~Chernavsky, V.~P.~Leksine, Unrecognizability of manifolds, Ann.\ Pure Appl.\ Logic 141 (2006) 325--335.
+\bibitem{DKLR} N.~M.~Dunfield, M.~Kegel, S.~Y.~Li, Q.~Ren, Uncomputable trisection invariants of 4-manifolds, arXiv:2608.27811.
+\bibitem{Fr} M.~H.~Freedman, The topology of four-dimensional manifolds, J.\ Differential Geom.\ 17 (1982) 357--453.
+\bibitem{GH} R.~Geroch, J.~B.~Hartle, Computability and physical theories, Found.\ Phys.\ 16 (1986) 533--550, arXiv:1806.09237.
+\bibitem{Go} C.~M.~Gordon, On the homeomorphism problem for 4-manifolds, New Zealand J.\ Math.\ 52 (2022) 821--826.
+\bibitem{Ha} J.~B.~Hartle, Scientific knowledge from the perspective of quantum cosmology, in: Boundaries and Barriers, Addison-Wesley, 1996, arXiv:gr-qc/9601046.
+\bibitem{KLR} M.~Kegel, S.~Y.~Li, Q.~Ren, Small undecidable groups and unrecognizable 4-manifolds, arXiv:2609.10461.
+\bibitem{Ku} G.~Kuperberg, Algorithmic homeomorphism of 3-manifolds as a corollary of geometrization, Pacific J.\ Math.\ 301 (2019) 189--241, arXiv:1508.06720.
+\bibitem{Ma} A.~A.~Markov, The insolubility of the problem of homeomorphy, Dokl.\ Akad.\ Nauk SSSR 121 (1958) 218--220 (Russian).
+\bibitem{vM} J.~R.~van Meter, The world problem: on the computability of the topology of 4-manifolds, arXiv:gr-qc/0506019.
+\bibitem{MT} J.~W.~Morgan, G.~Tian, Ricci flow and the Poincar\'e conjecture, arXiv:math/0607607.
+\bibitem{Na} A.~Nabutovsky, Combinatorics of the space of Riemannian structures and logic phenomena of Euclidean quantum gravity, in: Perspectives in Riemannian Geometry, CRM Proc.\ Lecture Notes 40, Amer.\ Math.\ Soc., 2006, 223--248. We used the author's file, \texttt{https://www.math.toronto.edu/alex/gravity2005.ps}; theorem numbers refer to it.
+\bibitem{NB} A.~Nabutovsky, R.~Ben-Av, Noncomputability arising in dynamical triangulation model of four-dimensional quantum gravity, Comm.\ Math.\ Phys.\ 157 (1993) 93--98, arXiv:hep-lat/9208014.
+\bibitem{Pa} U.~Pachner, P.L.\ homeomorphic manifolds are equivalent by elementary shellings, European J.\ Combin.\ 12 (1991) 129--145.
+\bibitem{PR} M.~B.~Pour-El, J.~I.~Richards, Computability in Analysis and Physics, Springer, 1989.
+\bibitem{Re} T.~Regge, General relativity without coordinates, Nuovo Cimento 19 (1961) 558--571.
+\bibitem{RS} C.~P.~Rourke, B.~J.~Sanderson, Introduction to Piecewise-Linear Topology, Springer, 1972.
+\bibitem{Ru} J.~H.~Rubinstein, An algorithm to recognize the 3-sphere, Proc.\ ICM Z\"urich 1994, Birkh\"auser, 1995, 601--611.
+\bibitem{So} R.~I.~Soare, Recursively Enumerable Sets and Degrees, Springer, 1987.
+\bibitem{Ta} K.~Tadaki, A statistical mechanical interpretation of algorithmic information theory, arXiv:0801.4194.
+\bibitem{Tan} M.~Tancer, Simpler algorithmically unrecognizable 4-manifolds, arXiv:2310.07421.
+\bibitem{Tar} A.~Tarski, A Decision Method for Elementary Algebra and Geometry, 2nd ed., University of California Press, 1951.
+\bibitem{Th} A.~Thompson, Thin position and the recognition problem for $S^3$, Math.\ Res.\ Lett.\ 1 (1994) 613--630.
+\bibitem{VKF} I.~A.~Volodin, V.~E.~Kuznetsov, A.~T.~Fomenko, The problem of discriminating algorithmically the standard three-dimensional sphere, Russian Math.\ Surveys 29 (1974) no.~5, 71--172.
+\end{thebibliography}
+\end{document}
