@@ -1,6 +1,6 @@
 # The mean volume in simplicial quantum gravity on an unrecognisable four-manifold is not a computable number
 
-**Arhan Canli** (Quantavane). Preprint, version 1.1, 23 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.2, 24 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 A real number is computable if one program prints it to any accuracy that is asked for. Geroch and Hartle ([1806.09237](https://arxiv.org/abs/1806.09237), 1986) asked whether expectation values in a sum over four-dimensional spacetimes are computable numbers. They warned that a recipe that no computer can follow does not settle this: the number may still be computable in another way.
 
@@ -13,6 +13,10 @@ The paper treats a regulated form of the sum: dynamical triangulations with the 
 - For the triangulations of the PL four-sphere there is an equivalence only. Whether S⁴ can be recognised up to PL homeomorphism is open.
 - For the triangulations of all manifolds homeomorphic to S⁴, or to a general M, non-computability is stated only under the condition that a preprint of Peng is right. (For two or more copies of S²×S² Ren's theorem is enough.) Its page says that no human has checked it.
 - General bounded observables, variances, and the mean total curvature at one single coupling are not treated.
+
+## Version 1.2 (24 December 2026)
+
+Wording only; no statement, proof, number or program is changed.
 
 ## Version 1.1 (23 December 2026)
 We found the preprints of Gordon (30 October 2026), Ren (5 November 2026) and Peng (14 December 2026) on 23 December 2026, after version 1.0 was public. Our theorems are unchanged; their topological input was out of date.
@@ -48,7 +52,7 @@ For the mean volume r the sum Z is not known. But the weighted sum of N₄ - r i
 
 ## Earlier work
 - Nabutovsky and Ben-Av ([hep-lat/9208014](https://arxiv.org/abs/hep-lat/9208014)): the number of triangulations of an unrecognisable manifold with at most N simplices is not a computable function.
-- Nabutovsky (2006, CRM Proc. Lecture Notes 40): for the partition function at fixed topology the non-computability is in substance his. He left averages to future research.
+- Nabutovsky (2006, CRM Proc. Lecture Notes 40): for the partition function at fixed topology the non-computability is in substance due to Nabutovsky, who left averages to future research.
 - Tadaki ([0801.4194](https://arxiv.org/abs/0801.4194)): the mechanism for means, for the halting programs of a universal machine.
 - Van Meter ([gr-qc/0506019](https://arxiv.org/abs/gr-qc/0506019)) stated that it was open whether the sum over topologies can be computed by indirect means.
 - The topology is not ours. It is due to Markov, Novikov, Tancer ([2310.07421](https://arxiv.org/abs/2310.07421)), Gordon, and Kegel, Li and Ren. That #n(S²×S²) cannot be recognised was proved up to PL homeomorphism for n ≥ 12 by Gordon ([2106.06006](https://arxiv.org/abs/2106.06006); n ≥ 9 up to homeomorphism by Tancer), for n ≥ 9 by Kegel, Li and Ren ([2609.10461](https://arxiv.org/abs/2609.10461), 9 September 2026; n ≥ 7 up to homeomorphism), for n ≥ 7 by Gordon ([2611.00355](https://arxiv.org/abs/2611.00355), 30 October 2026), and for n ≥ 2, in both senses, by Qiuyu Ren ([hexagon 2611.00112](https://hexagonmath.org/2611.00112v1), 5 November 2026). The group theory in Ren's preprint is checked in Lean 4 ([Small-Groups](https://github.com/32805433/Small-Groups)); the step to four-manifolds is not.
